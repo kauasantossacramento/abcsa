@@ -1,0 +1,248 @@
+{% load static abcsa %}<!doctype html>
+<html lang="pt-BR" class="{% if is_preview %}is-preview{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ deck.title }}</title>
+  <meta name="description" content="Apresentação institucional animada da {{ site.acronym }}: presença no Brasil, projetos, objetivos e impacto.">
+  <link rel="icon" type="image/png" href="{% static 'img/brand/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/presentation.css' %}">
+  <style>:root{--indigo:{{ site.color_primary }};--teal:{{ site.color_secondary }};--green:{{ site.color_accent }};}</style>
+</head>
+<body>
+<div class="deck" data-autoplay="{{ deck.autoplay|yesno:'1,0' }}" data-interval="{{ deck.interval }}" data-start="{{ start_slide }}">
+  <!-- fundo animado compartilhado -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__blob bg__blob--a"></div><div class="bg__blob bg__blob--b"></div><div class="bg__grain"></div>
+    <svg class="bg__ribbons" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs><linearGradient id="bgr" x1="0" x2="1"><stop offset="0" stop-color="#6D9AA8"/><stop offset="1" stop-color="#53B04B"/></linearGradient></defs>
+      <path d="M-100 820 C 300 560, 700 1080, 1100 760 S 1700 380, 2020 620" stroke="url(#bgr)" stroke-width="2"/>
+      <path d="M-100 900 C 360 660, 760 1160, 1160 840 S 1760 480, 2020 720" stroke="url(#bgr)" stroke-width="1" opacity=".5"/>
+    </svg>
+  </div>
+
+  <div class="viewport">
+    <div class="stage">
+      {% for s in slides %}
+      <section class="slide slide--{{ s.kind }} theme-{{ s.theme }}" id="slide-{{ s.pk }}" data-id="{{ s.pk }}" data-title="{{ forloop.counter }} · {{ s.title|default:s.get_kind_display }}" data-kind="{{ s.kind }}" aria-roledescription="slide" aria-label="{{ forloop.counter }} de {{ slides|length }}">
+        {% if s.theme == "image" and s.image %}<div class="slide__bgimg"><img src="{{ s.image.url }}" alt=""></div>{% endif %}
+
+        {% if s.kind == "cover" %}
+          <div class="cover">
+            <div class="cover__logo" data-a="pop"><img src="{% img site.logo 'img/brand/abcsa-symbol.png' %}" alt="{{ site.acronym }}"></div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h1 class="t-display" data-a="words">{{ s.title|split_words }}</h1>
+            <p class="t-lead" data-a="up">{{ s.subtitle }}</p>
+            <div class="cover__meta" data-a="up"><span>{{ site.acronym }}</span><span>{{ cities_count }} municípios · {{ active_ufs|length }} estados</span><span>{{ projects|length }} projetos</span></div>
+          </div>
+
+        {% elif s.kind == "statement" %}
+          <div class="statement">
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <blockquote class="t-quote" data-a="words">{{ s.title|split_words }}</blockquote>
+            {% if s.subtitle %}<p class="t-lead" data-a="up">{{ s.subtitle }}</p>{% endif %}
+          </div>
+
+        {% elif s.kind == "about" %}
+          <div class="grid2">
+            <div>
+              <span class="kicker" data-a="up">{{ s.kicker }}</span>
+              <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+              <div class="t-body" data-a="up">{{ s.body|markdown }}</div>
+              <div class="pillrow" data-a="stagger">{% for p in projects %}<span class="pill" style="--c:{{ p.color }}">{% icon p.icon %}{{ p.get_area_display }}</span>{% endfor %}</div>
+            </div>
+            <div class="photo" data-a="clip"><img src="{% img s.image 'img/photos/students-laptops.jpg' %}" alt=""></div>
+          </div>
+
+        {% elif s.kind == "purpose" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="duo" data-a="stagger">
+              <article class="glass-card">{% icon "flag" "big" %}<h3>Missão</h3><div class="t-body">{{ institutional.mission|markdown }}</div></article>
+              <article class="glass-card">{% icon "visibility" "big" %}<h3>Visão</h3><div class="t-body">{{ institutional.vision|markdown }}</div></article>
+            </div>
+          </div>
+
+        {% elif s.kind == "values" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="values5" data-a="stagger">
+              {% for v in institutional.values.all %}<article class="vcard"><span class="vcard__n">0{{ forloop.counter }}</span>{% icon v.icon "big" %}<h3>{{ v.name }}</h3><p>{{ v.summary }}</p></article>{% endfor %}
+            </div>
+          </div>
+
+        {% elif s.kind == "map" %}
+          <div class="mapslide">
+            <div class="mapslide__text">
+              <span class="kicker" data-a="up">{{ s.kicker }}</span>
+              <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+              {% if s.subtitle %}<p class="t-lead sm" data-a="up">{{ s.subtitle }}</p>{% endif %}
+              <div class="mapstats" data-a="stagger">
+                <div><strong data-count="{{ active_ufs|length }}">{{ active_ufs|length }}</strong><span>estados</span></div>
+                <div><strong data-count="{{ cities_count }}">{{ cities_count }}</strong><span>municípios com projetos</span></div>
+                <div><strong data-count="{{ site.addresses.count }}">{{ site.addresses.count }}</strong><span>escritórios</span></div>
+              </div>
+              <div class="loccard" aria-live="polite">
+                <span class="loccard__tag"></span>
+                <h3 class="loccard__name"></h3>
+                <p class="loccard__head"></p>
+                <p class="loccard__desc"></p>
+                <div class="loccard__foot"><span class="loccard__inst"></span><b class="loccard__metric"></b></div>
+              </div>
+            </div>
+            <div class="bigmap" data-map>
+              <svg viewBox="{{ states.viewBox }}" data-full="{{ states.viewBox }}" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D9AA8"/><stop offset="1" stop-color="#53B04B"/></linearGradient>
+                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g class="states">{% for st in states.states %}<path class="st{% if st.uf in active_ufs %} on{% endif %}" data-uf="{{ st.uf }}" d="{{ st.path }}"/>{% endfor %}</g>
+                <g class="labels">{% for uf in active_ufs %}<text class="uflabel" data-uf="{{ uf }}">{{ uf }}</text>{% endfor %}</g>
+                <g class="pins">{% for l in locations %}
+                  <g class="mpin {{ l.kind }}" data-x="{{ l.map_x|stringformat:'s' }}" data-y="{{ l.map_y|stringformat:'s' }}"
+                     data-name="{{ l.name }}" data-uf="{{ l.uf }}" data-kind="{{ l.get_kind_display }}" data-area="{{ l.get_area_display }}"
+                     data-head="{{ l.headline }}" data-desc="{{ l.description }}" data-inst="{{ l.instrument }}" data-metric="{{ l.metric }}"
+                     transform="translate({{ l.map_x|stringformat:'s' }} {{ l.map_y|stringformat:'s' }})">
+                    <circle class="ring" r="3"/><circle class="dot" r="2.2"/>
+                  </g>{% endfor %}
+                </g>
+              </svg>
+              <div class="maplegend" data-a="up"><span><i class="lg proj"></i>Projetos</span><span><i class="lg parc"></i>Nova parceria</span><span><i class="lg sede"></i>Escritórios</span></div>
+            </div>
+          </div>
+
+        {% elif s.kind == "stats" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="bigstats" data-a="stagger">
+              {% for st in stats %}
+              <div class="bigstat">
+                <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="ring__bg"/><circle cx="60" cy="60" r="54" class="ring__fg"/></svg>
+                {% icon st.icon "bigstat__icon" %}
+                <strong>{{ st.prefix }}<span data-count="{{ st.value }}">{{ st.value|thousands }}</span>{{ st.suffix }}</strong>
+                <span>{{ st.label }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+        {% elif s.kind == "projects" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="pcards" data-a="stagger">
+              {% for p in projects %}
+              <article class="pcard" style="--c:{{ p.color }}">
+                <div class="pcard__img"><img src="{% img p.image 'img/photos/hero-classroom.jpg' %}" alt=""></div>
+                <div class="pcard__body"><span class="pcard__icon">{% icon p.icon %}</span><h3>{{ p.name }}</h3><p>{{ p.tagline }}</p></div>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+        {% elif s.kind == "project" %}
+          {% with p=s.project %}
+          <div class="grid2 grid2--wide">
+            <div>
+              <span class="kicker" data-a="up">{{ s.kicker }}</span>
+              <h2 class="t-display sm" data-a="words">{{ s.title|default:p.name|split_words }}</h2>
+              <p class="t-lead sm" data-a="up">{{ s.subtitle|default:p.tagline }}</p>
+              {% if s.body %}<div class="t-body" data-a="up">{{ s.body|markdown }}</div>{% endif %}
+            </div>
+            {% if p %}
+            <div class="programs" data-a="stagger">
+              {% for it in p.items.all %}{% if it.kind == "programa" %}
+              <div class="prog">{% icon it.icon "prog__icon" %}<div><b>{{ it.acronym }}</b><h4>{{ it.title }}</h4></div></div>
+              {% endif %}{% endfor %}
+              <div class="prog prog--accent">{% icon "verified" "prog__icon" %}<div><b>Google for Education</b><h4>Parceria e alinhamento à BNCC Computação</h4></div></div>
+            </div>
+            {% endif %}
+          </div>
+          {% endwith %}
+
+        {% elif s.kind == "systems" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="syscards" data-a="stagger">
+              {% for sy in systems %}<article class="glass-card sys"><span class="sys__icon" style="background:{{ sy.color }}">{% icon sy.icon %}</span><h3>{{ sy.name }}</h3><small>{{ sy.tagline }}</small><div class="t-body">{{ sy.description|markdown }}</div></article>{% endfor %}
+            </div>
+          </div>
+
+        {% elif s.kind == "model" %}
+          <div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+            <div class="timeline">
+              <svg class="timeline__line" viewBox="0 0 1000 10" preserveAspectRatio="none"><path d="M0 5 H1000" data-a="draw"/></svg>
+              <div class="timeline__steps" data-a="stagger">
+                {% for it in s.item_list %}<div class="step"><span class="step__n">{{ forloop.counter }}</span><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div>{% endfor %}
+              </div>
+            </div>
+          </div>
+
+        {% elif s.kind == "governance" %}
+          <div class="grid2">
+            <div>
+              <span class="kicker" data-a="up">{{ s.kicker }}</span>
+              <h2 class="t-h2" data-a="words">{{ s.title|split_words }}</h2>
+              <div class="t-body" data-a="up">{{ s.body|markdown }}</div>
+              <div class="mapstats" data-a="stagger">
+                <div><strong data-count="{{ docs_count }}">{{ docs_count }}</strong><span>documentos públicos</span></div>
+                <div><strong data-count="{{ notices_count }}">{{ notices_count }}</strong><span>editais e avisos</span></div>
+              </div>
+            </div>
+            <div class="board" data-a="stagger">
+              {% for m in board %}<div class="bm{% if forloop.first %} bm--lead{% endif %}"><span class="bm__av">{{ m.initials }}</span><div><b>{{ m.name }}</b><small>{{ m.role }}</small></div></div>{% endfor %}
+            </div>
+          </div>
+
+        {% elif s.kind == "contact" %}
+          <div class="closing">
+            <div class="cover__logo" data-a="pop"><img src="{% img site.logo 'img/brand/abcsa-symbol.png' %}" alt=""></div>
+            <span class="kicker" data-a="up">{{ s.kicker }}</span>
+            <h2 class="t-display sm" data-a="words">{{ s.title|split_words }}</h2>
+            {% if s.subtitle %}<p class="t-lead" data-a="up">{{ s.subtitle }}</p>{% endif %}
+            <div class="contacts" data-a="stagger">
+              {% if site.phone %}<span>{% icon "call" %}{{ site.phone }}</span>{% endif %}
+              {% if site.email %}<span>{% icon "mail" %}{{ site.email }}</span>{% endif %}
+              {% if site.instagram_handle %}<span>{% icon "photo_camera" %}{{ site.instagram_handle }}</span>{% endif %}
+              <span>{% icon "language" %}{{ deck.footer_label }}</span>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if s.notes %}<aside class="notes" hidden>{{ s.notes }}</aside>{% endif %}
+      </section>
+      {% endfor %}
+
+      <footer class="chrome">
+        <div class="chrome__brand"><img src="{% static 'img/brand/abcsa-symbol.png' %}" alt=""><span>{{ site.acronym }}</span></div>
+        <div class="chrome__label">{{ deck.footer_label }}</div>
+        <div class="chrome__count"><b class="cur">01</b> / <span>{{ slides|length|stringformat:"02d" }}</span></div>
+      </footer>
+    </div>
+  </div>
+
+  {% if deck.show_progress %}<div class="progress"><span></span></div>{% endif %}
+  <nav class="controls" aria-label="Controles da apresentação">
+    <button data-act="prev" title="Anterior (←)">{% icon "arrow_back" %}</button>
+    <button data-act="play" title="Reproduzir automaticamente (P)">{% icon "play_arrow" %}</button>
+    <button data-act="next" title="Próximo (→)">{% icon "arrow_forward" %}</button>
+    <span class="sep"></span>
+    <button data-act="grid" title="Visão geral (O)">{% icon "grid_view" %}</button>
+    <button data-act="notes" title="Notas (N)">{% icon "speaker_notes" %}</button>
+    <button data-act="fs" title="Tela cheia (F)">{% icon "fullscreen" %}</button>
+    <a href="/" title="Voltar ao site">{% icon "close" %}</a>
+  </nav>
+  <div class="dots" role="tablist">{% for s in slides %}<button data-go="{{ forloop.counter0 }}" aria-label="Ir para slide {{ forloop.counter }}" title="{{ s.title|default:s.get_kind_display }}"></button>{% endfor %}</div>
+  <div class="rotate-hint">{% icon "screen_rotation" %}Gire o celular para a melhor experiência</div>
+  <div class="notes-panel" hidden><b>Notas do apresentador</b><p></p></div>
+</div>
+<script src="{% static 'vendor/gsap.min.js' %}"></script>
+<script src="{% static 'js/presentation.js' %}"></script>
+</body>
+</html>

@@ -63,7 +63,7 @@ class Slide(Orderable):
         return f"{self.order:02d} · {self.get_kind_display()} — {self.title or self.kicker}"
 
     def get_absolute_url(self):
-        return reverse("presentation:index") + f"#slide-{self.pk}"
+        return reverse("presentation:index") + f"?slide={self.pk}"
 
     @property
     def item_list(self):

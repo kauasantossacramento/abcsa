@@ -48,3 +48,21 @@
 - Uploads feitos durante a pré-visualização vão para `media/_preview/` (limpeza automática).
 - Testes automatizados da pré-visualização (alteração, inline, criação, erros, permissão,
   garantia de rollback) — todos passando.
+
+## 02/12/2026 — Fase 4: Apresentação animada (`/apresentacao/`)
+- Palco 16:9 (1920×1080) escalado a qualquer tela, com fundo animado (blobs, fitas, granulação)
+  que muda de tema (escuro, claro, verde, imagem) a cada slide.
+- 13 slides gerados a partir do `docs/ABCSA.md` e **editáveis no admin** (tipo, tema, textos,
+  imagem, etapas, notas do apresentador, ordem, ativo): capa, frase de impacto, quem somos,
+  missão e visão, valores, **mapa do Brasil**, indicadores, projetos, projeto carro-chefe,
+  sistemas, modelo de atuação, governança e encerramento.
+- **Mapa**: os 27 estados surgem em sequência, AL/BA/MG se preenchem com o gradiente da marca,
+  a "câmera" (animação do `viewBox`) aproxima a região, siglas e pinos aparecem e um tour
+  automático voa até cada cidade exibindo um card (tipo, área, destaque, instrumento, indicador).
+  Pinos mantêm o tamanho durante o zoom. Dados vêm de *Presença territorial* no admin.
+- Animações de entrada por elemento (palavras, fade-up, pop, clip, stagger, desenho de linha),
+  contadores e anéis de progresso nos indicadores, ken-burns na imagem de fundo.
+- Navegação: setas/espaço/PageUp-Down, roda do mouse, swipe, pontos laterais, Home/End;
+  `P` autoplay com barra de progresso, `F` tela cheia, `O` visão geral, `N` notas.
+  Link direto por slide (`?slide=<id>` ou `#slide-<id>`); a pré-visualização do admin abre no
+  slide em edição. Dica de rotação no celular em modo retrato.

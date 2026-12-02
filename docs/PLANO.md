@@ -37,7 +37,7 @@ animações consistentes, **painel administrativo completo com pré-visualizaç�
       sistemas, notícias, transparência, contato, páginas livres; animações GSAP.
 - [x] **Fase 3** — Admin Unfold: todos os modelos editáveis, abas, inlines ordenáveis, dashboard
       e **pré-visualização ao vivo** lado a lado (iframe) para qualquer conteúdo.
-- [ ] **Fase 4** — Apresentação `/apresentacao/`: slides animados, mapa do Brasil com estados e
+- [x] **Fase 4** — Apresentação `/apresentacao/`: slides animados, mapa do Brasil com estados e
       cidades, navegação por teclado/toque, tela cheia, autoplay, notas.
 - [ ] **Fase 5** — Testes automatizados, revisão visual (desktop/mobile), documentação final.
 

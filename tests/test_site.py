@@ -160,3 +160,12 @@ class LivePreviewTests(SeededTestCase):
             with self.subTest(name=name):
                 r = self.client.get(reverse(f"admin:{name}_changelist"), follow=True)
                 self.assertEqual(r.status_code, 200)
+
+    def test_slide_preview_opens_on_edited_slide(self):
+        slide = Slide.objects.get(kind="map")
+        data = self._form_data(reverse("admin:presentation_slide_change", args=[slide.pk]))
+        data["title"] = "Mapa editado ao vivo"
+        r = self.client.post(reverse("admin:presentation_slide_preview", args=[slide.pk]), data)
+        self.assertContains(r, f'data-start="{slide.pk}"')
+        self.assertContains(r, "Mapa editado ao vivo")
+        self.assertNotEqual(Slide.objects.get(pk=slide.pk).title, "Mapa editado ao vivo")
