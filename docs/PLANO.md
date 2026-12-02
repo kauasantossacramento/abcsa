@@ -35,7 +35,7 @@ animações consistentes, **painel administrativo completo com pré-visualizaç�
       (15 notícias, 29 documentos, 101 editais, 10 locais, 4 projetos, 3 sistemas, 11 membros).
 - [x] **Fase 2** — Front-end público: layout base, home, institucional, governança, projetos,
       sistemas, notícias, transparência, contato, páginas livres; animações GSAP.
-- [ ] **Fase 3** — Admin Unfold: todos os modelos editáveis, abas, inlines ordenáveis, dashboard
+- [x] **Fase 3** — Admin Unfold: todos os modelos editáveis, abas, inlines ordenáveis, dashboard
       e **pré-visualização ao vivo** lado a lado (iframe) para qualquer conteúdo.
 - [ ] **Fase 4** — Apresentação `/apresentacao/`: slides animados, mapa do Brasil com estados e
       cidades, navegação por teclado/toque, tela cheia, autoplay, notas.

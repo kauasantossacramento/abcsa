@@ -187,6 +187,7 @@ UNFOLD = {
                 "title": _("Transparência"),
                 "items": [
                     {"title": _("Página de transparência"), "icon": "visibility", "link": reverse_lazy("admin:transparency_transparencypage_changelist")},
+                    {"title": _("Grupos de documentos"), "icon": "folder_open", "link": reverse_lazy("admin:transparency_documentgroup_changelist")},
                     {"title": _("Documentos"), "icon": "description", "link": reverse_lazy("admin:transparency_document_changelist")},
                     {"title": _("Editais e avisos"), "icon": "gavel", "link": reverse_lazy("admin:transparency_notice_changelist")},
                     {"title": _("Municípios (editais)"), "icon": "map", "link": reverse_lazy("admin:transparency_municipality_changelist")},

@@ -30,3 +30,21 @@
 - Menu com dropdowns e menu mobile em tela cheia; WhatsApp flutuante; newsletter no rodapé.
 - URLs antigas do WordPress redirecionam (301).
 - Revisão visual desktop (1440px) e mobile (390px) via Playwright; correções de contraste e overflow.
+
+## 02/12/2026 — Fase 3: Painel administrativo + pré-visualização ao vivo
+- django-unfold com a paleta da ABCSA, menu lateral organizado por área (Site, Atuação,
+  Comunicação, Transparência, Apresentação, Acesso) e dashboard próprio com indicadores,
+  atalhos, últimas notícias e mensagens.
+- Todos os conteúdos editáveis: configurações (identidade, contatos, cores, endereços), menu,
+  home (7 abas + cards), institucional/valores, governança, presença territorial (lat/long),
+  indicadores, projetos (programas, objetivos, galeria), sistemas, notícias, transparência,
+  documentos, editais, páginas livres por blocos e slides da apresentação.
+- **Pré-visualização ao vivo** (`apps/core/admin_preview.py` + `static/admin/live-preview.js`):
+  botão "Pré-visualizar" (ou Ctrl+Shift+P) abre painel lateral redimensionável com a página
+  pública real renderizada a partir do formulário **não salvo** — inclusive inlines, novos itens
+  e uploads. O fluxo de salvamento do admin roda dentro de uma transação que é desfeita após a
+  renderização. Modos desktop/tablet/celular, atualização automática com debounce, preservação
+  da rolagem, abertura em nova aba e exibição de erros de validação.
+- Uploads feitos durante a pré-visualização vão para `media/_preview/` (limpeza automática).
+- Testes automatizados da pré-visualização (alteração, inline, criação, erros, permissão,
+  garantia de rollback) — todos passando.

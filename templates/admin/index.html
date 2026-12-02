@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% block title %}Painel · {{ site_title }}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<div class="abx">
+  <section class="abx-hero">
+    <div>
+      <span class="abx-kicker">Painel de conteúdo</span>
+      <h1>Olá, {{ request.user.first_name|default:request.user.username }}.</h1>
+      <p>Edite qualquer área do site e acompanhe o resultado em tempo real com a <b>pré-visualização ao vivo</b> (botão “Pré-visualizar” em cada formulário, atalho <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</p>
+      <div class="abx-actions">
+        <a class="abx-btn abx-btn--light" href="/" target="_blank"><span class="material-symbols-outlined">open_in_new</span>Ver site</a>
+        <a class="abx-btn" href="/apresentacao/" target="_blank"><span class="material-symbols-outlined">slideshow</span>Abrir apresentação</a>
+      </div>
+    </div>
+    <img src="{% static 'img/brand/abcsa-symbol.png' %}" alt="">
+  </section>
+
+  <section class="abx-kpis">
+    {% for k in kpis %}
+    <a class="abx-kpi" href="{{ k.link }}"><span class="material-symbols-outlined">{{ k.icon }}</span><strong>{{ k.value }}</strong><small>{{ k.title }}</small></a>
+    {% endfor %}
+  </section>
+
+  <div class="abx-cols">
+    <section class="abx-card">
+      <h2>Atalhos de edição</h2>
+      <div class="abx-shortcuts">
+        {% for label, url, ic in shortcuts %}<a href="{{ url }}"><span class="material-symbols-outlined">{{ ic }}</span>{{ label }}</a>{% endfor %}
+      </div>
+    </section>
+    <section class="abx-card">
+      <h2>Últimas notícias <a href="/admin/news/post/add/">+ nova</a></h2>
+      <ul class="abx-list">
+        {% for p in latest_posts %}<li><a href="{% url 'admin:news_post_change' p.pk %}">{{ p.title|truncatechars:70 }}</a><small>{{ p.published_at|date:"d/m/Y" }}</small></li>{% empty %}<li>Nenhuma notícia.</li>{% endfor %}
+      </ul>
+    </section>
+    <section class="abx-card">
+      <h2>Mensagens recentes</h2>
+      <ul class="abx-list">
+        {% for m in latest_messages %}<li><a href="{% url 'admin:core_contactmessage_change' m.pk %}">{% if not m.is_read %}<b>●</b> {% endif %}{{ m.name }} — {{ m.subject|default:"sem assunto" }}</a><small>{{ m.created_at|date:"d/m H:i" }}</small></li>{% empty %}<li>Nenhuma mensagem ainda.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
