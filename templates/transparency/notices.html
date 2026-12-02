@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Editais e avisos · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/conference.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Transparência" title="Editais e avisos" lead=page.notices_intro %}
+<section class="section">
+  <div class="container" style="max-width:1080px">
+    <div class="tabs" data-reveal>
+      {% for m in municipalities %}<a class="tab{% if m == current %} is-active{% endif %}" href="?m={{ m.slug }}">{{ m }}</a>{% endfor %}
+    </div>
+    {% if current %}
+    <div class="tabs" style="margin-bottom:32px" data-reveal>
+      <a class="tab{% if not kind %} is-active{% endif %}" href="?m={{ current.slug }}">Todos</a>
+      {% for k, label in kinds %}<a class="tab{% if kind == k %} is-active{% endif %}" href="?m={{ current.slug }}&tipo={{ k }}">{{ label }}</a>{% endfor %}
+    </div>
+    <div style="display:grid;gap:10px" data-reveal="stagger">
+      {% for n in notices %}
+      <a class="notice" href="{{ n.href }}" target="_blank" rel="noopener">
+        <span class="notice__kind {{ n.kind }}">{{ n.get_kind_display|cut:"Aviso de " }}</span>
+        <span class="notice__title">{{ n.title }}</span>
+        {% if n.published_on %}<span class="notice__date">{{ n.published_on|date:"m/Y" }}</span>{% endif %}
+      </a>
+      {% empty %}<p class="lead">Nenhuma publicação nesta categoria.</p>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

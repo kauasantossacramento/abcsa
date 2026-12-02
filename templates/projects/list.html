@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Projetos · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/kids-smiling.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Áreas de atuação" title="Projetos que transformam realidades" lead="Educação, saúde, gestão e cultura: quatro frentes integradas para fomentar o progresso da sociedade." %}
+<section class="section">
+  <div class="container">
+    <div class="projects" data-reveal="stagger">
+      {% for p in projects %}
+      <a class="project-card" href="{{ p.get_absolute_url }}" style="--c: {{ p.color }}">
+        <div class="project-card__img"><img src="{% img p.image 'img/photos/hero-classroom.jpg' %}" alt="" loading="lazy"></div>
+        <span class="project-card__tag">{% icon p.icon %}{{ p.get_area_display }}</span>
+        <h3>{{ p.name }}</h3><p>{{ p.summary }}</p>
+        <span class="link-arrow">Conhecer projeto{% icon "arrow_forward" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% for p in projects %}
+<section class="section section--tight{% cycle ' section--paper2' '' %}">
+  <div class="container split{% cycle '' ' split--rev' %}">
+    <div>
+      <span class="kicker" data-reveal>{{ p.get_area_display }}</span>
+      <h2 class="h2" data-split>{{ p.tagline|split_words }}</h2>
+      <p class="lead" style="margin:22px 0 28px" data-reveal>{{ p.summary }}</p>
+      <a class="btn" href="{{ p.get_absolute_url }}" data-reveal>{{ p.name }}{% icon "arrow_forward" %}</a>
+    </div>
+    <div class="media media--wide" data-clip data-parallax><img src="{% img p.cover_image 'img/photos/hero-classroom.jpg' %}" alt="" loading="lazy"></div>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}{{ post.title }} · {{ site.acronym }}{% endblock %}
+{% block description %}{{ post.summary|truncatechars:160 }}{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding-bottom:170px">
+  <div class="container" style="max-width:980px">
+    <nav class="breadcrumb" data-intro><a href="/">Início</a>{% icon "chevron_right" %}<a href="{% url 'news:list' %}">Notícias</a>{% if post.category %}{% icon "chevron_right" %}<a href="{% url 'news:category' post.category.slug %}">{{ post.category }}</a>{% endif %}</nav>
+    <div class="post-card__meta" data-intro style="color:rgba(255,255,255,.7);margin-bottom:22px">{% if post.category %}<span class="badge" style="background:rgba(83,176,75,.25);color:#C9F0C3">{{ post.category }}</span>{% endif %}<span>{{ post.published_at|date:"d \d\e F \d\e Y"|lower }}</span>{% if post.location %}<span>· {{ post.location }}</span>{% endif %}<span>· {{ post.reading_minutes }} min de leitura</span></div>
+    <h1 class="h1" data-split style="font-size:clamp(2rem,4.2vw,3.4rem);max-width:none">{{ post.title|split_words }}</h1>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="article__cover" data-clip><img src="{% img post.cover 'img/photos/students-writing.jpg' %}" alt=""></div>
+    <article class="article">
+      <div class="prose" data-reveal>{{ post.body|markdown }}</div>
+      <div class="share">
+        <span class="muted" style="font-weight:600;margin-right:8px">Compartilhar</span>
+        <a class="icon-btn" href="https://wa.me/?text={{ post.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% icon "chat" %}</a>
+        <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% icon "share" %}</a>
+        <a class="icon-btn" href="mailto:?subject={{ post.title|urlencode }}&body={{ request.build_absolute_uri|urlencode }}" aria-label="E-mail">{% icon "mail" %}</a>
+        <a class="link-arrow" style="margin-left:auto" href="{% url 'news:list' %}">{% icon "arrow_back" %}Voltar às notícias</a>
+      </div>
+    </article>
+  </div>
+</section>
+{% if related %}
+<section class="section section--paper2 section--tight">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Continue lendo</span><h2 class="h2" data-split>{{ "Notícias relacionadas"|split_words }}</h2></div></div>
+    <div class="grid grid-3" data-reveal="stagger">{% for post in related %}{% include "partials/post_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

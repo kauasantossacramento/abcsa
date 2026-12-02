@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Contato · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/students-writing.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker=home.contact_kicker title=home.contact_title lead=home.contact_text %}
+<section class="section section--indigo" id="contato">
+  <div class="container contact-grid">
+    <div class="on-dark">
+      <span class="kicker" data-reveal>Atendimento</span>
+      <h2 class="h2" data-split>{{ "Estamos prontos para ouvir você"|split_words }}</h2>
+      {% include "partials/contact_info.html" %}
+    </div>
+    <div class="form-card" data-reveal>{% include "partials/contact_form.html" %}</div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Endereços</span><h2 class="h2" data-split>{{ "Onde estamos"|split_words }}</h2></div></div>
+    <div class="grid grid-3" data-reveal="stagger">
+      {% for a in site.addresses.all %}
+      <div class="card"><div class="card__icon">{% icon "location_on" %}</div><h3 class="h3">{{ a.label }}</h3><p>{{ a.street }}<br>{{ a.city }}/{{ a.uf }}{% if a.cep %} · CEP {{ a.cep }}{% endif %}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

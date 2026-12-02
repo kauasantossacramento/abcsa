@@ -22,3 +22,12 @@ def project(lon, lat):
     x = (lon - _LON0) * _PX_PER_DEG + _X0
     y = (_merc(_LAT0) - _merc(lat)) * _PX_PER_RAD + _Y0
     return x, y
+
+
+@__import__("functools").lru_cache(maxsize=1)
+def brazil_states():
+    """Paths SVG dos 27 estados (ver apps/presentation/data/brazil-states.json)."""
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[1] / "presentation" / "data" / "brazil-states.json"
+    return json.loads(f.read_text(encoding="utf-8"))

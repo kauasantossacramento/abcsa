@@ -1,0 +1,10 @@
+{% load abcsa %}
+<section class="page-hero">
+  {% if hero_image %}<div class="page-hero__media"><img src="{{ hero_image }}" alt=""></div>{% endif %}
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Trilha" data-intro><a href="/">Início</a>{% for label, url in crumbs %}{% icon "chevron_right" %}{% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}<span>{{ label }}</span>{% endif %}{% empty %}{% icon "chevron_right" %}<span>{{ title|truncatechars:48 }}</span>{% endfor %}</nav>
+    {% if kicker %}<span class="kicker" data-intro>{{ kicker }}</span>{% endif %}
+    <h1 class="h1" data-split>{{ title|split_words }}</h1>
+    {% if lead %}<p class="lead" data-intro>{{ lead }}</p>{% endif %}
+  </div>
+</section>

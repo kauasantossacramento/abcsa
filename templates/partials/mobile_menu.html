@@ -1,0 +1,17 @@
+{% load abcsa %}
+<div class="mobile-menu" aria-label="Menu">
+  <ul>
+    {% for item in menu %}
+    <li>
+      <a href="{{ item.url }}">{{ item.label }}</a>
+      {% if item.children.all %}<div class="sub">{% for c in item.children.all %}{% if c.is_active %}<a href="{{ c.url }}">{{ c.label }}</a>{% endif %}{% endfor %}</div>{% endif %}
+    </li>
+    {% endfor %}
+    <li><a href="{% url 'presentation:index' %}">Apresentação</a></li>
+  </ul>
+  <div class="mobile-menu__foot">
+    {% if site.phone %}<a href="tel:+55{{ site.phone|digits }}">{% icon "call" %} {{ site.phone }}</a>{% endif %}
+    {% if site.email %}<a href="mailto:{{ site.email }}">{% icon "mail" %} {{ site.email }}</a>{% endif %}
+    {% if site.instagram_url %}<a href="{{ site.instagram_url }}">{% icon "photo_camera" %} {{ site.instagram_handle }}</a>{% endif %}
+  </div>
+</div>

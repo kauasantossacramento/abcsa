@@ -1,0 +1,7 @@
+{% load abcsa %}
+<div class="contact-info" data-reveal="stagger">
+  {% if site.phone %}<a href="tel:+55{{ site.phone|digits }}">{% icon "call" %}<span><small>Telefone</small><strong>{{ site.phone }}{% if site.phone_secondary %} · {{ site.phone_secondary }}{% endif %}</strong></span></a>{% endif %}
+  {% if site.email %}<a href="mailto:{{ site.email }}">{% icon "mail" %}<span><small>E-mail</small><strong>{{ site.email }}</strong></span></a>{% endif %}
+  {% if site.hours %}<div>{% icon "schedule" %}<span><small>Horário</small><strong>{{ site.hours }}</strong></span></div>{% endif %}
+  {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener">{% icon "photo_camera" %}<span><small>Instagram</small><strong>{{ site.instagram_handle }}</strong></span></a>{% endif %}
+</div>

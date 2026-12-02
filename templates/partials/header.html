@@ -1,0 +1,32 @@
+{% load static abcsa %}
+<header class="header{% if overlay_header %} is-overlay{% else %} is-solid{% endif %}" data-overlay="{% if overlay_header %}1{% else %}0{% endif %}">
+  <div class="container">
+    <a class="brand" href="/" aria-label="{{ site.acronym }} — página inicial">
+      <img src="{% img site.logo 'img/brand/abcsa-symbol.png' %}" alt="" width="44" height="44">
+      <span class="brand__text"><span class="brand__name">{{ site.acronym }}</span><span class="brand__sub">{{ site.name }}</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      {% for item in menu %}
+      <div class="nav__item">
+        <a class="nav__link{% if item.url == request.path or item.url != '/' and item.url in request.path %} is-active{% endif %}" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>
+          {{ item.label }}{% if item.children.all %}{% icon "expand_more" %}{% endif %}
+        </a>
+        {% if item.children.all %}
+        <div class="dropdown">
+          {% for c in item.children.all %}{% if c.is_active %}
+          <a href="{{ c.url }}"{% if c.new_tab %} target="_blank" rel="noopener"{% endif %}>
+            <span class="dropdown__icon">{% icon c.icon|default:"arrow_forward" %}</span>
+            <span><strong>{{ c.label }}</strong>{% if c.description %}<small>{{ c.description }}</small>{% endif %}</span>
+          </a>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--green btn--sm" href="{% url 'presentation:index' %}">{% icon "slideshow" %}Apresentação</a>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

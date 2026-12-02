@@ -47,11 +47,22 @@ def highlight(text, word):
 
 
 @register.filter
-def split_words(text):
-    """Divide um título em spans por palavra (para animações de revelação)."""
+def split_words(text, highlight=""):
+    """Divide um título em spans por palavra (animação). Palavras de `highlight` ganham gradiente."""
     from django.utils.html import escape
-    words = escape(text or "").split()
-    return mark_safe(" ".join(f'<span class="w"><span>{w}</span></span>' for w in words))
+    words = (text or "").split()
+    hl = (highlight or "").split()
+    start = -1
+    if hl:
+        for i in range(len(words) - len(hl) + 1):
+            if words[i:i + len(hl)] == hl:
+                start = i
+                break
+    out = []
+    for i, w in enumerate(words):
+        cls = ' class="grad"' if start >= 0 and start <= i < start + len(hl) else ""
+        out.append(f'<span class="w"><span{cls}>{escape(w)}</span></span>')
+    return mark_safe(" ".join(out))
 
 
 @register.filter
@@ -72,3 +83,13 @@ def icon(name, cls=""):
 @register.filter
 def digits(value):
     return re.sub(r"\D", "", value or "")
+
+
+@register.inclusion_tag("partials/brazil_map.html")
+def brazil_map(locations, variant="dark", labels=False, map_id="map"):
+    from apps.core.geo import brazil_states
+    locations = list(locations)
+    data = brazil_states()
+    active = {loc.uf for loc in locations}
+    return {"states": data["states"], "viewbox": data["viewBox"], "locations": locations,
+            "active": active, "variant": variant, "labels": labels, "map_id": map_id}

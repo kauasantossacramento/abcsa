@@ -33,7 +33,7 @@ animações consistentes, **painel administrativo completo com pré-visualizaç�
 - [x] **Fase 0** — Extração do site e documento `docs/ABCSA.md`.
 - [x] **Fase 1** — Scaffold Django, modelos, migrações, comando `seed_abcsa` com todo o conteúdo
       (15 notícias, 29 documentos, 101 editais, 10 locais, 4 projetos, 3 sistemas, 11 membros).
-- [ ] **Fase 2** — Front-end público: layout base, home, institucional, governança, projetos,
+- [x] **Fase 2** — Front-end público: layout base, home, institucional, governança, projetos,
       sistemas, notícias, transparência, contato, páginas livres; animações GSAP.
 - [ ] **Fase 3** — Admin Unfold: todos os modelos editáveis, abas, inlines ordenáveis, dashboard
       e **pré-visualização ao vivo** lado a lado (iframe) para qualquer conteúdo.

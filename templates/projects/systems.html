@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Sistemas · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/tech-students.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Sistemas digitais" title="Tecnologia a serviço da educação" lead="Plataformas próprias para formação, acompanhamento e pesquisa — decisões baseadas em dados." %}
+<section class="section">
+  <div class="container" style="display:grid;gap:18px" data-reveal="stagger">
+    {% for s in systems %}
+    <article class="system" id="{{ s.slug }}">
+      <div class="system__icon" style="background:{{ s.color }}">{% icon s.icon %}</div>
+      <div><span class="kicker" style="margin-bottom:6px">{{ s.tagline }}</span><h3>{{ s.name }}</h3><div class="prose" style="margin-top:10px">{{ s.description|markdown }}</div></div>
+      {% if s.url %}<a class="btn" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.cta_label }}{% icon "arrow_outward" %}</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}{{ project.name }} · {{ site.acronym }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block content %}
+{% img project.cover_image 'img/photos/hero-classroom.jpg' as hero %}
+<div style="--green: {{ project.color }}">
+{% include "partials/page_hero.html" with hero_image=hero kicker=project.get_area_display title=project.name lead=project.tagline %}
+</div>
+
+<section class="section">
+  <div class="container split" style="align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+    <div>
+      <span class="kicker" data-reveal>Sobre o projeto</span>
+      <div class="prose" data-reveal style="font-size:1.08rem">{{ project.body|markdown }}</div>
+    </div>
+    <aside class="aside-box on-dark" data-reveal>
+      <div class="card__icon" style="background:rgba(255,255,255,.1);color:#A8E29F">{% icon project.icon %}</div>
+      <h3 class="h3" style="margin-bottom:14px">{{ project.objective_title|default:"Objetivo geral" }}</h3>
+      <div class="prose">{{ project.objective|markdown }}</div>
+    </aside>
+  </div>
+</section>
+
+{% if stats %}
+<section class="section section--tight section--dark">
+  <div class="container"><div class="stats" data-reveal="stagger">
+    {% for s in stats %}<div class="stat">{% icon s.icon %}<span class="stat__value">{{ s.prefix }}<span data-count="{{ s.value }}">{{ s.value|thousands }}</span>{{ s.suffix }}</span><span class="stat__label">{{ s.label }}</span></div>{% endfor %}
+  </div></div>
+</section>
+{% endif %}
+
+{% if project.programs %}
+<section class="section section--paper2">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Frentes de atuação</span><h2 class="h2" data-split>{{ "Programas do projeto"|split_words }}</h2></div></div>
+    <div class="programs" data-reveal="stagger">
+      {% for it in project.programs %}
+      <article class="program">
+        <div class="program__img"><img src="{% img it.image 'img/photos/students-laptops.jpg' %}" alt="" loading="lazy"></div>
+        <div class="program__body">
+          <span class="program__acr">{% icon it.icon %}{{ it.acronym }}</span>
+          <h3>{{ it.title }}</h3>
+          <div class="prose">{{ it.text|markdown }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if project.objectives %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Objetivos específicos</span><h2 class="h2" data-split>{{ "O que vamos alcançar"|split_words }}</h2></div></div>
+    <div class="objectives" data-reveal="stagger">
+      {% for it in project.objectives %}
+      <div class="objective">{% icon it.icon|default:"check_circle" %}<div><strong>{{ it.title }}</strong>{% if it.text %}<p>{{ it.text }}</p>{% endif %}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if project.impact %}
+<section class="section section--tight section--paper2">
+  <div class="container split">
+    <div><span class="kicker" data-reveal>Impacto</span><blockquote class="quote" data-reveal style="font-size:clamp(1.4rem,2.6vw,2.2rem)">{{ project.impact|striptags }}</blockquote></div>
+    {% with g=project.gallery.all|first %}<div class="media media--wide" data-clip data-parallax><img src="{% if g %}{{ g.image.url }}{% else %}{% img project.card_image 'img/photos/kids-smiling.jpg' %}{% endif %}" alt="" loading="lazy"></div>{% endwith %}
+  </div>
+</section>
+{% endif %}
+
+{% if project.gallery.all|length > 1 %}
+<section class="section section--tight">
+  <div class="container"><div class="gallery" data-reveal="stagger">
+    {% for g in project.gallery.all %}<figure><img src="{{ g.image.url }}" alt="{{ g.caption }}" loading="lazy"></figure>{% endfor %}
+  </div></div>
+</section>
+{% endif %}
+
+{% if locations %}
+<section class="section section--dark">
+  <div class="container presence">
+    <div>
+      <span class="kicker" data-reveal>Onde atua</span>
+      <h2 class="h2" data-split>{{ "Presença do projeto"|split_words }}</h2>
+      <ul class="loc-list" data-reveal="stagger">{% for l in locations %}<li class="loc" data-loc="{{ l.pk }}"><span class="loc__dot"></span><div><strong>{{ l.name }}/{{ l.uf }}</strong><small>{{ l.instrument|default:l.headline }}</small></div></li>{% endfor %}</ul>
+    </div>
+    <div class="presence__map">{% brazil_map locations %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Conheça também</span><h2 class="h2" data-split>{{ "Outros projetos"|split_words }}</h2></div></div>
+    <div class="grid grid-3" data-reveal="stagger">
+      {% for o in others %}
+      <a class="card card--link" href="{{ o.get_absolute_url }}"><div class="card__icon">{% icon o.icon %}</div><h3 class="h3">{{ o.name }}</h3><p>{{ o.summary }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

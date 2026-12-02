@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Institucional · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% img page.hero_image 'img/photos/conference.jpg' as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker=page.hero_kicker title=page.hero_title lead=page.hero_text crumbs=crumbs %}
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="kicker" data-reveal>{{ page.about_title }}</span>
+      <h2 class="h2" data-split>{{ site.name|split_words }}</h2>
+      <div class="prose" style="margin-top:28px" data-reveal>{{ page.about_text|markdown }}</div>
+    </div>
+    <div class="media media--tall" data-clip data-parallax><img src="{% img page.about_image 'img/photos/classroom-teacher.jpg' %}" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Propósito</span><h2 class="h2" data-split>{{ "Missão e visão"|split_words }}</h2></div></div>
+    <div class="purpose" data-reveal="stagger">
+      <div class="purpose__card on-dark">{% icon "flag" %}<h3>Missão</h3><div class="prose">{{ page.mission|markdown }}</div></div>
+      <div class="purpose__card on-dark">{% icon "visibility" %}<h3>Visão</h3><div class="prose">{{ page.vision|markdown }}</div></div>
+    </div>
+  </div>
+</section>
+
+{% if page.quote %}
+<section class="section section--tight">
+  <div class="container split">
+    <div class="media media--wide" data-clip><img src="{% img page.purpose_image 'img/photos/hands-plant.jpg' %}" alt="" loading="lazy"></div>
+    <blockquote class="quote" data-reveal>{{ page.quote }}</blockquote>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--paper2">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Valores</span><h2 class="h2" data-split>{{ page.values_title|split_words }}</h2></div><p class="lead" data-reveal>{{ page.values_text }}</p></div>
+    <div class="values" data-reveal="stagger">
+      {% for v in page.values.all %}
+      <article class="value">{% icon v.icon %}<h3>{{ v.name }}</h3><p>{{ v.summary }}</p><div class="value__more">{{ v.description }}</div></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <img class="cta-band__symbol" src="{% static 'img/brand/abcsa-symbol.png' %}" alt="">
+      <div><h2 class="h2">{{ page.governance_title }}</h2><p>Conheça a diretoria e os conselhos que garantem ética e transparência em cada parceria.</p></div>
+      <a class="btn btn--light" href="{% url 'core:governance' %}">Ver governança{% icon "arrow_forward" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

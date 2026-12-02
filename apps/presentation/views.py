@@ -1,21 +1,11 @@
-import json
-from pathlib import Path
-
-from django.conf import settings
 from django.template.response import TemplateResponse
-from functools import lru_cache
 
+from apps.core.geo import brazil_states
 from apps.core.models import Institutional, Location, Stat
 from apps.projects.models import Project, System
 
 from .models import Presentation, Slide
 
-MAP_FILE = Path(settings.BASE_DIR) / "apps" / "presentation" / "data" / "brazil-states.json"
-
-
-@lru_cache(maxsize=1)
-def brazil_states():
-    return json.loads(MAP_FILE.read_text(encoding="utf-8"))
 
 
 def index(request):

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Documentação · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/books.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Transparência" title="Documentação" lead="Constituição, regimentos, termos de parceria, regularidade fiscal e atestados de capacidade técnica." %}
+<section class="section">
+  <div class="container" style="display:grid;gap:14px;max-width:980px" data-reveal="stagger">
+    {% for g in groups %}
+    <details class="doc-group"{% if forloop.first %} open{% endif %}>
+      <summary>{% icon g.icon %}{{ g.name }}<span class="count">{{ g.documents.all|length }} documento{{ g.documents.all|length|pluralize }}</span>{% icon "expand_more" "chev" %}</summary>
+      <ul class="doc-list">
+        {% for d in g.documents.all %}<li><a href="{{ d.href }}" target="_blank" rel="noopener">{% icon "picture_as_pdf" %}<span>{{ d.title }}</span>{% icon "download" "dl" %}</a></li>{% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

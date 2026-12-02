@@ -7,5 +7,6 @@ def site(request):
     return {
         "site": SiteSettings.load(),
         "menu": menu,
+        "overlay_header": True,
         "is_preview": getattr(request, "is_preview", False),
     }

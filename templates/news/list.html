@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Notícias · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/students-writing.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Fique por dentro" title=category.name|default:"Notícias" lead="Capacitações, parcerias e conquistas das comunidades atendidas pela ABCSA." %}
+<section class="section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:36px">
+      <div class="tabs" style="margin:0">
+        <a class="tab{% if not category %} is-active{% endif %}" href="{% url 'news:list' %}">Todas</a>
+        {% for c in categories %}<a class="tab{% if category == c %} is-active{% endif %}" href="{% url 'news:category' c.slug %}">{{ c.name }}</a>{% endfor %}
+      </div>
+      <form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Buscar notícias…" aria-label="Buscar"><button class="btn btn--sm" type="submit">{% icon "search" %}</button></form>
+    </div>
+    {% with posts=page_obj.object_list %}
+    {% if posts %}
+      {% if page_obj.number == 1 and not q %}
+        {% with post=posts.0 %}
+        <a class="post-feature" href="{{ post.get_absolute_url }}" data-reveal>
+          <div class="post-card__img"><img src="{% img post.cover 'img/photos/students-writing.jpg' %}" alt=""></div>
+          <div class="post-feature__body">
+            <div class="post-card__meta">{% if post.category %}<span class="badge">{{ post.category }}</span>{% endif %}<span>{{ post.published_at|date:"d \d\e F \d\e Y"|lower }}</span>{% if post.location %}<span>· {{ post.location }}</span>{% endif %}</div>
+            <h2>{{ post.title }}</h2><p class="muted">{{ post.summary }}</p>
+            <span class="link-arrow">Ler notícia{% icon "arrow_forward" %}</span>
+          </div>
+        </a>
+        {% endwith %}
+        <div class="grid grid-3" data-reveal="stagger">{% for post in posts|slice:"1:" %}{% include "partials/post_card.html" %}{% endfor %}</div>
+      {% else %}
+        <div class="grid grid-3" data-reveal="stagger">{% for post in posts %}{% include "partials/post_card.html" %}{% endfor %}</div>
+      {% endif %}
+    {% else %}
+      <p class="lead">Nenhuma notícia encontrada.</p>
+    {% endif %}
+    {% endwith %}
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Páginas">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}" aria-label="Anterior">{% icon "chevron_left" %}</a>{% endif %}
+      {% for n in page_obj.paginator.page_range %}{% if n == page_obj.number %}<span class="is-current">{{ n }}</span>{% else %}<a href="?page={{ n }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ n }}</a>{% endif %}{% endfor %}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}" aria-label="Próxima">{% icon "chevron_right" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}{{ page.title }} · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% img page.hero_image 'img/photos/conference.jpg' as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker=page.kicker title=page.title lead=page.subtitle %}
+{% for b in page.blocks.all %}
+<section class="section{% if b.dark %} section--dark{% elif forloop.counter|divisibleby:2 %} section--paper2{% endif %}">
+  <div class="container">
+    {% if b.layout == "split_right" or b.layout == "split_left" %}
+      <div class="split{% if b.layout == 'split_left' %} split--rev{% endif %}">
+        <div{% if b.dark %} class="on-dark"{% endif %}>
+          {% if b.kicker %}<span class="kicker" data-reveal>{{ b.kicker }}</span>{% endif %}
+          {% if b.title %}<h2 class="h2" data-split>{{ b.title|split_words }}</h2>{% endif %}
+          <div class="prose" style="margin-top:24px" data-reveal>{{ b.body|markdown }}</div>
+          {% if b.button_label %}<a class="btn" href="{{ b.button_url }}" data-reveal>{{ b.button_label }}{% icon "arrow_forward" %}</a>{% endif %}
+        </div>
+        <div class="media media--tall" data-clip data-parallax><img src="{% img b.image 'img/photos/students-laptops.jpg' %}" alt="" loading="lazy"></div>
+      </div>
+    {% elif b.layout == "cards" %}
+      <div class="section-head"><div>{% if b.kicker %}<span class="kicker" data-reveal>{{ b.kicker }}</span>{% endif %}{% if b.title %}<h2 class="h2" data-split>{{ b.title|split_words }}</h2>{% endif %}</div>{% if b.body %}<div class="lead" data-reveal>{{ b.body|markdown }}</div>{% endif %}</div>
+      <div class="grid grid-3" data-reveal="stagger">
+        {% for c in b.card_items %}<div class="card"><div class="card__icon">{% icon c.icon|default:"check_circle" %}</div><h3 class="h3">{{ c.title }}</h3><p>{{ c.text }}</p></div>{% endfor %}
+      </div>
+    {% elif b.layout == "quote" %}
+      {% if b.kicker %}<span class="kicker" data-reveal>{{ b.kicker }}</span>{% endif %}
+      <blockquote class="quote" data-reveal>{{ b.body|default:b.title }}</blockquote>
+    {% elif b.layout == "cta" %}
+      <div class="block-cta{% if b.dark %} on-dark{% endif %}">
+        {% if b.kicker %}<span class="kicker" data-reveal>{{ b.kicker }}</span>{% endif %}
+        <h2 class="h2" data-split>{{ b.title|split_words }}</h2>
+        <div class="lead" data-reveal style="margin:18px auto 30px">{{ b.body|markdown }}</div>
+        {% if b.button_label %}<a class="btn btn--green" href="{{ b.button_url }}" data-reveal>{{ b.button_label }}{% icon "arrow_forward" %}</a>{% endif %}
+      </div>
+    {% elif b.layout == "gallery" %}
+      {% if b.title %}<h2 class="h2" data-split style="margin-bottom:32px">{{ b.title|split_words }}</h2>{% endif %}
+      <div class="media media--wide" data-clip data-parallax><img src="{% img b.image 'img/photos/kids-smiling.jpg' %}" alt="" loading="lazy"></div>
+    {% else %}
+      <div{% if b.dark %} class="on-dark"{% endif %}>
+        {% if b.kicker %}<span class="kicker" data-reveal>{{ b.kicker }}</span>{% endif %}
+        {% if b.title %}<h2 class="h2" data-split>{{ b.title|split_words }}</h2>{% endif %}
+        <div class="prose" style="margin-top:24px" data-reveal>{{ b.body|markdown }}</div>
+        {% if b.button_label %}<a class="btn" href="{{ b.button_url }}" data-reveal>{{ b.button_label }}{% icon "arrow_forward" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

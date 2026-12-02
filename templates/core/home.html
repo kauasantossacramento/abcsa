@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block content %}
+<section class="hero">
+  <div class="hero__media"><img src="{% img home.hero_image 'img/photos/hero-classroom.jpg' %}" alt="" fetchpriority="high"></div>
+  <svg class="hero__ribbons draw" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#6D9AA8"/><stop offset="1" stop-color="#53B04B"/></linearGradient></defs>
+    <path d="M-40 620 C 260 420, 520 820, 820 560 S 1260 300, 1500 480" stroke="url(#rb)" stroke-width="2"/>
+    <path d="M-40 700 C 300 520, 560 900, 880 640 S 1300 420, 1500 560" stroke="url(#rb)" stroke-width="1" opacity=".6"/>
+  </svg>
+  <div class="hero__inner container">
+    <div class="hero__grid">
+      <div>
+        {% if home.hero_kicker %}<span class="kicker" data-intro>{{ home.hero_kicker }}</span>{% endif %}
+        <h1 class="display" data-split>{{ home.hero_title|split_words:home.hero_highlight }}</h1>
+        <p class="lead" data-intro>{{ home.hero_text }}</p>
+        <div class="hero__ctas" data-intro>
+          {% if home.hero_cta_label %}<a class="btn btn--green" href="{{ home.hero_cta_url }}">{{ home.hero_cta_label }}{% icon "arrow_forward" %}</a>{% endif %}
+          {% if home.hero_cta2_label %}<a class="btn btn--ghost" href="{{ home.hero_cta2_url }}">{% icon "play_circle" %}{{ home.hero_cta2_label }}</a>{% endif %}
+        </div>
+      </div>
+      <div class="hero__aside">
+        {% for s in stats|slice:":3" %}
+        <div class="glass hero__stat" data-intro>{% icon s.icon %}<div><strong>{{ s.prefix }}<span data-count="{{ s.value }}">{{ s.value|thousands }}</span>{{ s.suffix }}</strong><span>{{ s.label }}</span></div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+{% if home.cards.all %}
+<div class="container highlights">
+  <div class="grid grid-3" data-reveal="stagger">
+    {% for c in home.cards.all %}
+    <a class="card card--link" href="{{ c.url }}"{% if "http" in c.url %} target="_blank" rel="noopener"{% endif %}>
+      <div class="card__icon">{% icon c.icon %}</div>
+      <h3 class="h3">{{ c.title }}</h3><p>{{ c.text }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<section class="section" id="quem-somos">
+  <div class="container split">
+    <div class="media-stack" data-reveal>
+      <div class="media-stack__a" data-parallax><img src="{% img home.about_image 'img/photos/students-laptops.jpg' %}" alt="Estudantes em atividade com notebooks" loading="lazy"></div>
+      <div class="media-stack__b"><img src="{% img home.about_image_2 'img/photos/kids-smiling.jpg' %}" alt="Crianças sorrindo" loading="lazy"></div>
+      <div class="media-stack__badge"><img src="{% static 'img/brand/abcsa-symbol.png' %}" alt=""><div><strong>Sem fins lucrativos</strong><small>Segurança · Confiabilidade · Transparência</small></div></div>
+    </div>
+    <div>
+      <span class="kicker" data-reveal>{{ home.about_kicker }}</span>
+      <h2 class="h2" data-split>{{ home.about_title|split_words }}</h2>
+      <div class="prose" style="margin-top:28px" data-reveal>{{ home.about_text|markdown }}</div>
+      <div class="chips" data-reveal>
+        {% for p in projects %}<span class="chip chip--light">{% icon p.icon %}{{ p.get_area_display }}</span>{% endfor %}
+      </div>
+      <a class="btn" href="{% url 'core:institutional' %}" data-reveal>Conheça a ABCSA{% icon "arrow_forward" %}</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for _ in "12" %}{% for l in locations %}{% if l.kind != "sede" %}<span class="marquee__item">{% icon "location_on" %}{{ l.name }}<span class="muted" style="font-size:.6em">/{{ l.uf }}</span></span>{% endif %}{% endfor %}<span class="marquee__item">{% icon "favorite" %}<span class="serif-italic">educação que transforma</span></span>{% endfor %}
+  </div>
+</div>
+
+<section class="section" id="projetos">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker" data-reveal>{{ home.projects_kicker }}</span><h2 class="h2" data-split>{{ home.projects_title|split_words }}</h2></div>
+      <p class="lead" data-reveal>{{ home.projects_text }}</p>
+    </div>
+    <div class="projects" data-reveal="stagger">
+      {% for p in projects %}
+      <a class="project-card" href="{{ p.get_absolute_url }}" style="--c: {{ p.color }}">
+        <div class="project-card__img"><img src="{% img p.image 'img/photos/hero-classroom.jpg' %}" alt="" loading="lazy"></div>
+        <span class="project-card__tag">{% icon p.icon %}{{ p.get_area_display }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.summary }}</p>
+        <span class="link-arrow">Conhecer projeto{% icon "arrow_forward" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="numeros">
+  <svg class="ribbon-bg draw" style="right:-120px;top:40px;width:720px" viewBox="0 0 600 400" fill="none" aria-hidden="true"><path d="M10 300 C 150 80, 300 380, 590 60" stroke="url(#rb2)" stroke-width="1.5"/><defs><linearGradient id="rb2" x1="0" x2="1"><stop offset="0" stop-color="#6D9AA8"/><stop offset="1" stop-color="#53B04B"/></linearGradient></defs></svg>
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker" data-reveal>{{ home.stats_kicker }}</span><h2 class="h2" data-split>{{ home.stats_title|split_words }}</h2></div>
+      <p class="lead" data-reveal>{{ home.stats_text }}</p>
+    </div>
+    <div class="stats" data-reveal="stagger">
+      {% for s in stats %}
+      <div class="stat">{% icon s.icon %}<span class="stat__value">{{ s.prefix }}<span data-count="{{ s.value }}">{{ s.value|thousands }}</span>{{ s.suffix }}</span><span class="stat__label">{{ s.label }}</span>{% if s.description %}<span class="stat__desc">{{ s.description }}</span>{% endif %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="educa" data-reveal>
+      <div class="educa__body on-dark">
+        <span class="kicker">{{ home.educa_kicker }}</span>
+        <h2 class="h2" data-split>{{ home.educa_title|split_words }}</h2>
+        <div class="prose" style="margin:24px 0 8px">{{ home.educa_text|markdown }}</div>
+        <div class="chips"><span class="chip">{% icon "workspace_premium" %}Certificado</span><span class="chip">{% icon "money_off" %}Gratuito</span><span class="chip">{% icon "bolt" %}Cursos rápidos</span><span class="chip">{% icon "devices" %}100% online</span></div>
+        {% if home.educa_cta_label %}<div><a class="btn btn--light" href="{{ home.educa_cta_url }}" target="_blank" rel="noopener">{{ home.educa_cta_label }}{% icon "arrow_outward" %}</a></div>{% endif %}
+      </div>
+      <div class="educa__media" data-parallax><img src="{% img home.educa_image 'img/photos/tech-students.jpg' %}" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="presenca">
+  <div class="container presence">
+    <div>
+      <span class="kicker" data-reveal>{{ home.presence_kicker }}</span>
+      <h2 class="h2" data-split>{{ home.presence_title|split_words }}</h2>
+      <p class="lead" style="margin-top:20px" data-reveal>{{ home.presence_text }}</p>
+      <ul class="loc-list" data-reveal="stagger">
+        {% for l in locations %}
+        <li class="loc" data-loc="{{ l.pk }}"><span class="loc__dot {{ l.kind }}"></span><div><strong>{{ l.name }}/{{ l.uf }}</strong><small>{{ l.headline }}</small></div>{% if l.metric %}<span class="loc__metric">{{ l.metric }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <div class="legend"><span><span class="loc__dot"></span>Projetos e parcerias</span><span><span class="loc__dot sede"></span>Sedes e escritórios</span></div>
+    </div>
+    <div class="presence__map">{% brazil_map locations %}
+      <div style="text-align:center;margin-top:28px" data-reveal><a class="btn btn--ghost" href="{% url 'presentation:index' %}">{% icon "slideshow" %}Ver na apresentação animada</a></div>
+    </div>
+  </div>
+</section>
+
+{% if posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker" data-reveal>{{ home.news_kicker }}</span><h2 class="h2" data-split>{{ home.news_title|split_words }}</h2></div>
+      <a class="link-arrow" href="{% url 'news:list' %}" data-reveal>Todas as notícias{% icon "arrow_forward" %}</a>
+    </div>
+    <div class="grid grid-3" data-reveal="stagger">
+      {% for post in posts %}{% include "partials/post_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if home.cta_title %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <img class="cta-band__symbol" src="{% static 'img/brand/abcsa-symbol.png' %}" alt="">
+      <div><h2 class="h2">{{ home.cta_title }}</h2><p>{{ home.cta_text }}</p></div>
+      {% if home.cta_label %}<a class="btn btn--light" href="{{ home.cta_url }}">{{ home.cta_label }}{% icon "arrow_forward" %}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--indigo" id="contato">
+  <div class="container contact-grid">
+    <div class="on-dark">
+      <span class="kicker" data-reveal>{{ home.contact_kicker }}</span>
+      <h2 class="h2" data-split>{{ home.contact_title|split_words }}</h2>
+      <p class="lead" style="margin-top:18px" data-reveal>{{ home.contact_text }}</p>
+      {% include "partials/contact_info.html" %}
+    </div>
+    <div class="form-card" data-reveal>{% include "partials/contact_form.html" %}</div>
+  </div>
+</section>
+{% endblock %}

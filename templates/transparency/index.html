@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Transparência · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/library.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Ética e integridade" title=page.title lead="Prestação de contas aberta: documentos, certidões, parcerias e editais." %}
+<section class="section">
+  <div class="container">
+    <div class="prose" style="margin-bottom:48px;font-size:1.15rem" data-reveal>{{ page.intro|markdown }}</div>
+    <div class="grid grid-3" data-reveal="stagger">
+      <a class="card card--link" href="{% url 'transparency:documents' %}"><div class="card__icon">{% icon "folder_open" %}</div><h3 class="h3">Documentação</h3><p>{{ groups|length }} grupos de documentos: constituição, regimentos, parcerias, certidões e atestados.</p></a>
+      {% if page.lgpd_file or page.lgpd_url %}<a class="card card--link" href="{% if page.lgpd_file %}{{ page.lgpd_file.url }}{% else %}{{ page.lgpd_url }}{% endif %}" target="_blank" rel="noopener">{% else %}<div class="card">{% endif %}<div class="card__icon">{% icon "shield_lock" %}</div><h3 class="h3">{{ page.lgpd_title }}</h3><p>{{ page.lgpd_text }}</p>{% if page.lgpd_file or page.lgpd_url %}</a>{% else %}</div>{% endif %}
+      {% if page.compliance_file or page.compliance_url %}<a class="card card--link" href="{% if page.compliance_file %}{{ page.compliance_file.url }}{% else %}{{ page.compliance_url }}{% endif %}" target="_blank" rel="noopener">{% else %}<div class="card">{% endif %}<div class="card__icon">{% icon "policy" %}</div><h3 class="h3">{{ page.compliance_title }}</h3><p>{{ page.compliance_text }}</p>{% if page.compliance_file or page.compliance_url %}</a>{% else %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="section section--paper2">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker" data-reveal>Editais e avisos</span><h2 class="h2" data-split>{{ "Publicações por município"|split_words }}</h2></div><p class="lead" data-reveal>{{ page.notices_intro }}</p></div>
+    <div class="grid grid-4" data-reveal="stagger">
+      {% for m in municipalities %}
+      <a class="card card--link" href="{% url 'transparency:notices' %}?m={{ m.slug }}"><div class="card__icon">{% icon "location_city" %}</div><h3 class="h3">{{ m }}</h3><p>{{ m.notices.count }} publicaç{{ m.notices.count|pluralize:"ão,ões" }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

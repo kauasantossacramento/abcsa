@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Governança · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% img page.governance_image 'img/photos/auditorium.jpg' as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Institucional" title=page.governance_title lead="Estrutura organizacional, ética e transparência em todas as relações." %}
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div>
+      <span class="kicker" data-reveal>Estrutura organizacional</span>
+      <div class="prose" data-reveal>{{ page.governance_text|markdown }}</div>
+    </div>
+    <div class="card" data-reveal style="background:var(--indigo);color:#fff">
+      <div class="card__icon" style="background:rgba(255,255,255,.1);color:#A8E29F">{% icon "verified_user" %}</div>
+      <h3 class="h3" style="margin-bottom:12px">Compromisso ético</h3>
+      <div class="prose on-dark">{{ page.ethics_text|markdown }}</div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:72px">
+    {% for label, members in groups %}
+    <div class="board-group">
+      <h3 data-reveal>{{ label }}</h3>
+      <div class="grid grid-3" data-reveal="stagger">
+        {% for m in members %}
+        {% if m.link %}<a{% else %}<div{% endif %} class="member{% if forloop.first and forloop.parentloop.first %} member--lead{% endif %}"{% if m.link %} href="{{ m.link }}" target="_blank" rel="noopener"{% endif %}>
+          <span class="avatar">{% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% else %}{{ m.initials }}{% endif %}</span>
+          <span><strong>{{ m.name }}</strong><small>{{ m.role }}{% if m.link %} · currículo {% icon "arrow_outward" %}{% endif %}</small></span>
+        {% if m.link %}</a>{% else %}</div>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--tight section--paper2">
+  <div class="container grid grid-3" data-reveal="stagger">
+    <a class="card card--link" href="{% url 'transparency:documents' %}"><div class="card__icon">{% icon "folder_open" %}</div><h3 class="h3">Documentação</h3><p>Estatuto, atas, regimentos, certidões e atestados.</p></a>
+    <a class="card card--link" href="{% url 'transparency:notices' %}"><div class="card__icon">{% icon "gavel" %}</div><h3 class="h3">Editais e avisos</h3><p>Avisos de aquisição e contratação por município.</p></a>
+    <a class="card card--link" href="{% url 'core:institutional' %}"><div class="card__icon">{% icon "apartment" %}</div><h3 class="h3">Quem somos</h3><p>Missão, visão e valores da ABCSA.</p></a>
+  </div>
+</section>
+{% endblock %}

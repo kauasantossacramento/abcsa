@@ -1,0 +1,10 @@
+{% load abcsa %}
+<a class="post-card" href="{{ post.get_absolute_url }}">
+  <div class="post-card__img"><img src="{% img post.cover 'img/photos/students-writing.jpg' %}" alt="" loading="lazy"></div>
+  <div class="post-card__body">
+    <div class="post-card__meta">{% if post.category %}<span class="badge">{{ post.category }}</span>{% endif %}<span>{{ post.published_at|date:"d \d\e F \d\e Y"|lower }}</span></div>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.summary }}</p>
+    <span class="link-arrow">Ler notícia{% icon "arrow_forward" %}</span>
+  </div>
+</a>

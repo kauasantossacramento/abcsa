@@ -1,0 +1,50 @@
+{% load static abcsa %}
+<footer class="footer" id="rodape">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="/"><img src="{% img site.logo_light 'img/brand/abcsa-symbol.png' %}" alt="" width="44" height="44"><span class="brand__text"><span class="brand__name">{{ site.acronym }}</span><span class="brand__sub">{{ site.name }}</span></span></a>
+        <p class="footer__about">{{ site.footer_about }}</p>
+        <div class="socials">
+          {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">{% icon "photo_camera" %}</a>{% endif %}
+          {% if site.whatsapp_link %}<a href="{{ site.whatsapp_link }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% icon "chat" %}</a>{% endif %}
+          {% if site.email %}<a href="mailto:{{ site.email }}" aria-label="E-mail">{% icon "mail" %}</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>{% for item in menu %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          {% if site.hours %}<li>{{ site.hours }}</li>{% endif %}
+          {% if site.phone %}<li><a href="tel:+55{{ site.phone|digits }}">{{ site.phone }}</a></li>{% endif %}
+          {% if site.phone_secondary %}<li><a href="tel:+55{{ site.phone_secondary|digits }}">{{ site.phone_secondary }}</a></li>{% endif %}
+          {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+          <li><a href="{% url 'transparency:index' %}">Portal da transparência</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{ site.newsletter_title }}</h4>
+        <p style="font-size:.93rem">{{ site.newsletter_text }}</p>
+        <form class="newsletter" method="post" action="{% url 'core:newsletter' %}">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+          <label class="sr-only" for="nl-email">E-mail</label>
+          <input id="nl-email" type="email" name="email" placeholder="seu@email.com" required>
+          <button class="btn btn--green btn--sm" type="submit">Assinar</button>
+        </form>
+      </div>
+    </div>
+    <div class="addresses">
+      {% for a in site.addresses.all %}
+      <div class="address">{% icon "location_on" %}<div><strong>{{ a.label }}</strong>{{ a.street }}{% if a.cep %} · CEP {{ a.cep }}{% endif %}</div></div>
+      {% endfor %}
+    </div>
+    <div class="footer__giant" aria-hidden="true">{{ site.acronym }}</div>
+    <div class="footer__bottom">
+      <span>{{ site.copyright }}</span>
+      <span>Mapa: @svg-maps/brazil (CC BY 4.0) · Fotos: Unsplash e ABCSA</span>
+    </div>
+  </div>
+</footer>
