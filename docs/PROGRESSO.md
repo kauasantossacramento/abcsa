@@ -66,3 +66,20 @@
   `P` autoplay com barra de progresso, `F` tela cheia, `O` visão geral, `N` notas.
   Link direto por slide (`?slide=<id>` ou `#slide-<id>`); a pré-visualização do admin abre no
   slide em edição. Dica de rotação no celular em modo retrato.
+
+## 02/12/2026 — Fase 5: Qualidade e entrega
+- 16 testes automatizados (`python manage.py test tests`): todas as páginas públicas,
+  conteúdo, redirects legados, projeto despublicado, formulário de contato e honeypot,
+  coordenadas do mapa, slides, pré-visualização (alteração, inline, criação, erros,
+  permissão, slide) e todas as listagens do admin — todos passando.
+- Modo produção validado: `DEBUG=0`, `collectstatic` com manifest + WhiteNoise, página 404
+  própria, configurações HTTPS via `DJANGO_HTTPS=1`.
+- Revisão visual final (desktop, mobile, admin e todos os slides) com ajustes de máscara do
+  mapa, lista de locais e enquadramento do palco.
+- README com instruções e capturas em `docs/screenshots/`.
+
+### Próximos passos sugeridos
+- Publicar em um servidor (ex.: Render, Railway ou VPS com Gunicorn + Nginx) com PostgreSQL.
+- Subir os PDFs de LGPD e Compliance pelo painel (o site original não os disponibiliza por link).
+- Substituir fotos do Unsplash por fotos reais dos projetos à medida que forem produzidas.
+- Integrar envio de e-mail (SMTP) para notificar novas mensagens de contato.

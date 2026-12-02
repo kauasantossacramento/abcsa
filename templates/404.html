@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static abcsa %}
+{% block title %}Página não encontrada · {{ site.acronym }}{% endblock %}
+{% block content %}
+{% static "img/photos/library.jpg" as hero %}
+{% include "partials/page_hero.html" with hero_image=hero kicker="Erro 404" title="Esta página não foi encontrada" lead="O endereço pode ter mudado com o novo site. Use o menu ou volte para o início." %}
+<section class="section section--tight"><div class="container" style="display:flex;gap:12px;flex-wrap:wrap">
+  <a class="btn" href="/">{% icon "home" %}Página inicial</a>
+  <a class="btn btn--ghost" href="{% url 'news:list' %}">Notícias</a>
+  <a class="btn btn--ghost" href="{% url 'transparency:index' %}">Transparência</a>
+</div></section>
+{% endblock %}

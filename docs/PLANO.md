@@ -39,7 +39,7 @@ animações consistentes, **painel administrativo completo com pré-visualizaç�
       e **pré-visualização ao vivo** lado a lado (iframe) para qualquer conteúdo.
 - [x] **Fase 4** — Apresentação `/apresentacao/`: slides animados, mapa do Brasil com estados e
       cidades, navegação por teclado/toque, tela cheia, autoplay, notas.
-- [ ] **Fase 5** — Testes automatizados, revisão visual (desktop/mobile), documentação final.
+- [x] **Fase 5** — Testes automatizados, revisão visual (desktop/mobile), documentação final.
 
 ## Decisões
 - **Singletons** (Configurações, Home, Institucional, Transparência, Apresentação) — o admin abre
