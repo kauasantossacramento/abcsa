@@ -1,0 +1,812 @@
+{
+ "groups": [
+  {
+   "name": "Constituição",
+   "icon": "gavel",
+   "docs": [
+    {
+     "title": "Estatuto",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/2-Reforma-Estatutaria-ABCSA-1.pdf"
+    },
+    {
+     "title": "Ata de Assembléia",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/ATA-ABCSA.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Regimentos",
+   "icon": "rule",
+   "docs": [
+    {
+     "title": "Regulamento de Compras",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/Regulamento_de_Compras_ABCSA-1.pdf"
+    },
+    {
+     "title": "Regulamento de Contratação de Pessoal",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/Regulamento_de_Contratacao_de_Pessoal_ABCSA-1.pdf"
+    },
+    {
+     "title": "Deliberação Colegiada nº 001.2024 – Prestação de Contas",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/DELIBERACAO-COLEGIADA-N.-001.2024.pdf"
+    },
+    {
+     "title": "Instrução Normativa nº 001.2024 – Prestação de Contas",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/INSTRUCAO-NORMATIVA-PC.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Parcerias",
+   "icon": "handshake",
+   "docs": [
+    {
+     "title": "Termo de Fomento Nº 001-2023 – Lagoa da Canoa/ AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/TERMO-DE-FOMENTO-No-001-2023-LAGOA-CANOA.pdf"
+    },
+    {
+     "title": "Termo de Colaboração N° 01-2023 – SEMED Porto Real do Colégio/ AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/TERMO-DE-COLABORACAO-N°-01-2023-SEMED.pdf"
+    },
+    {
+     "title": "Termo de Colaboração Nº 01-2023 – Traipu/ AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/04.-Termo-de-Colaboracao-TRAIPU.pdf"
+    },
+    {
+     "title": "Termo de Fomento Nº 01-2023 – Canapi/ AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/Termo-de-Fomento-001-2023-Canapi.pdf"
+    },
+    {
+     "title": "Termo de Fomento Nº 01-2024 – Maragogi/ AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/Termo-de-Fomento-01.2024-Maragogi.pdf"
+    },
+    {
+     "title": "Contrato Nº 031-2024 – Instituto de Recuperação Missão Amor",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/Contrato-No-031-2024-Instituto-de-Recuperacao-Missao-Amor-2.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Regularidade fiscal",
+   "icon": "verified",
+   "docs": [
+    {
+     "title": "CNPJ",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CNPJ-6.pdf"
+    },
+    {
+     "title": "CND FEDERAL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-FEDERAL-2.pdf"
+    },
+    {
+     "title": "CND ESTADUAL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-ESTADUAL-3.pdf"
+    },
+    {
+     "title": "CND MUNICIPAL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-MUNICIPAL-3.pdf"
+    },
+    {
+     "title": "CND FGTS",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-FGTS-10.pdf"
+    },
+    {
+     "title": "CND TRABALHISTA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-TRABALHISTA-3.pdf"
+    },
+    {
+     "title": "CND FALÊNCIA E CONCORDATA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/11/CERTIDAO-CIVEL-DE-FALENCIA.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Atestados de capacidade técnica",
+   "icon": "workspace_premium",
+   "docs": [
+    {
+     "title": "Atestado de Capacidade Técnica – Lagoa da Canoa / AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/004-Atestado-de-Capacidade-Lagoa-da-Canoa.pdf"
+    },
+    {
+     "title": "Atestado de Capacidade Técnica – Traipu / AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/03/ATESTADO-DE-CAPACIDADE-TECNICA-TRAIPU-2026.pdf"
+    },
+    {
+     "title": "Atestado de Capacidade Técnica – Canapi / AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/001-Atestado-de-Capacidade-Canapi.pdf"
+    },
+    {
+     "title": "Atestado de Capacidade Técnica – Maragogi / AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/002-Atestado-de-Capacidade-Maragogi.pdf"
+    },
+    {
+     "title": "Atestado de Capacidade Técnica – Porto Real do Colégio/AL",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/10/ATESTADO-DE-CAPACIDADE-TECNICA-PORTO-REAL-DO-COLEGIO-JULHO-1.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Declarações",
+   "icon": "assignment",
+   "docs": [
+    {
+     "title": "Declaração – Mapa das Organizações da Sociedade Civil",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/01/Declaracao-ASSOCIACAO-BRASILEIRA-DE-CONSCIENCIA-SOCIOAMBIENTAL-ABCSA.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Regularidade com conselhos regionais",
+   "icon": "badge",
+   "docs": [
+    {
+     "title": "Certidão do Conselho Regional de Enfermagem – BA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/04/CRE-ASSOCIACAO-BRASILEIRA-DE-CONSCIENCIA-SOCIOAMBIENTAL-ABCSA.pdf"
+    },
+    {
+     "title": "Certidão do Conselho Regional de Administração – MG",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/Certidao-CRAMG-ABCSA.pdf"
+    },
+    {
+     "title": "Certidão do Conselho Regional de Administração – BA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/04/CERTIDAO-DE-REGISTRO-E-REGULARIDADE-DE-PJ-CRA-BA.pdf"
+    },
+    {
+     "title": "Certidao do Conselho Regional de Medicina – BA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/03/Certidao.pdf"
+    }
+   ]
+  }
+ ],
+ "municipalities": [
+  {
+   "name": "Geral",
+   "uf": "",
+   "notices": [
+    {
+     "title": "Aviso de Contratação de Empresa Especializada na Aquisição de Kits de Robótica",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/11/AVISO-DE-CONTRATACAO-COMUNICACAO-Porto-Real-do-Colegio-ABCSA.pdf",
+     "kind": "aquisicao",
+     "date": "2024-11-01"
+    }
+   ]
+  },
+  {
+   "name": "Canapi",
+   "uf": "AL",
+   "notices": [
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-CANAPI.pdf",
+     "kind": "aquisicao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO DESENVOLVIMENTO E ATUALIZAÇÃO DE SOFTWARES – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/09/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-NO-DESENVOLVIMENTO-E-ATUALIZACAO-DE-SOFTWARES-1.pdf",
+     "kind": "contratacao",
+     "date": "2025-09-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVÍSTICA E DIGITALIZAÇÃO – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/AVISO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-E-DIGITALIZACAO-CANAPI.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVISTICA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/2o-AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/AVISO_DE_CONTRATACAO_-_CANAPI1.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM IMPLEMENTAÇÃO DE SISTEMAS EDUCACIONAIS – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/05/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-IMPLEMENTACAO-DE-SISTEMAS-EDUCACIONAIS-CANAPI.pdf",
+     "kind": "contratacao",
+     "date": "2024-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO GOOGLE – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/05/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-GOOGLE-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-CANAPI.pdf",
+     "kind": "contratacao",
+     "date": "2024-04-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO COMUNICAÇÃO – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/03/AVISO-DE-CONTRATACAO-COMUNICACAO-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-03-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE INTERMEDIAÇÃO DE MÃO DE OBRA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-INTERMEDIACAO-DE-MAO-DE-OBRA-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE GESTÃO ARQUIVÍSTICA – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-CANAPI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE PRESTAÇÃO DE CONTAS – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-CANAPI-ABCSA-OK.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE ESCRITÓRIO CONTABILIDADE – CANAPI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-ESCRITORIO-CONTABILIDADE-CANAPI-ABCSA-OK.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    }
+   ]
+  },
+  {
+   "name": "Lagoa da Canoa",
+   "uf": "AL",
+   "notices": [
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTOS DE INFORMÁTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/05/AVISO-DE-AQUISICAO-LAGOA-DA-CANOA-1.pdf",
+     "kind": "aquisicao",
+     "date": "2025-05-01"
+    },
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/09/AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-LAGOA-DA-CANOA.pdf",
+     "kind": "aquisicao",
+     "date": "2023-09-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-LAGOA-DA-CANOA.pdf",
+     "kind": "aquisicao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(NOVA PRORROGAÇÃO) AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/NOVA-PRORROGACAO-AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-LAGOA-DA-CANOA-2.pdf",
+     "kind": "aquisicao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS INTEGRADOS EM MOSTRAS E CAPACITAÇÕES PROFISSIONAIS EM TECNOLOGIAS EMERGENTES – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2026/04/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-PARA-PRESTACAO-DE-SERVICOS-INTEGRADOS-EM-MOSTRAS-E-CAPACITACOES-PROFISSIONAIS-EM-TECNOLOGIAS-EMERGENTES.pdf",
+     "kind": "contratacao",
+     "date": "2026-04-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVÍSTICA E DIGITALIZAÇÃO – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/AVISO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-E-DIGITALIZACAO-LAGOA-DA-CANOA.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE APOIO TÉCNICO ESPECIALIZADO PARA ELABORAÇÃO, ÁNALISE DE DADOS E JUNTADA DE DOCUMENTOS FINANCEIROS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/AVISO-EMPRESA-EM-PRESTACAO-DE-SERVICOS-DE-APOIO-TECNICO-1.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PLANEJAMENTO, ORGANIZAÇÃO E EXECUÇÃO DE EVENTOS EDUCACIONAIS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/05/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-EM.pdf",
+     "kind": "contratacao",
+     "date": "2025-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO DESENVOLVIMENTO E ATUALIZAÇÃO DE SOFTWARES – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/02/LAGOA-DA-CANOA-AVISO-DE-CONTRATACAO-DE-EMPRESA-E.-NO-DESENVOLVIMENTO-E-ATUALIZACAO-DE-SOFTWARES.pdf",
+     "kind": "contratacao",
+     "date": "2025-02-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVISTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/2o-AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-LAGOA-DA-CANOA-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM TERCEIRIZAÇÃO DE SERVIÇOS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/EMPRESA-ESPECIALIZADA-EM-TERCEIRIZACAO-DE-SERVICOS-Lagoa-da-Canoa.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/09/AVISO-DE-CONTRATACAO-LAGOA-DA-CANOA-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-09-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO GESTÃO ARQUIVÍSTICA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-Lagoa-da-Canoa-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO GESTÃO ARQUIVÍSTICA – Lagoa da Canoa – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-Lagoa-da-Canoa-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-Lagoa-da-Canoa-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – Lagoa da Canoa – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-Lagoa-da-Canoa-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO ESCRITÓRIO DE CONTABILIDADE – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-ESCRITORIO-DE-CONTABILIDADE-LAGOA-DA-CANOA-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO ESCRITÓRIO CONTABILIDADE – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-ESCRITORIO-CONTABILIDADE-LAGOA-DA-CANOA-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-LAGOA-DA-CANOA-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-LAGOA-DA-CANOA-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM CAPACITAÇÃO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-ABCSA-1.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-LAGOA-DA-CANOA-ABCSA-2-1.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO COMUNICAÇÃO – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-COMUNICACAO-Lagoa-da-Canoa-ABCSA-2.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO SISTEMA EDUCACIONAL PARA APRENDIZAGEM DE INGLÊS – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-SISTEMA-EDUCACIONAL-PARA-APRENDIZAGEM-DE-INGLES-MUNICIPIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-LAGOA-DA-CANOA-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO GOOGLE – LAGOA DA CANOA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/03/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-GOOGLE-Lagoa-da-Canoa-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "name": "Maragogi",
+   "uf": "AL",
+   "notices": [
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-MARAGOGI-OK.pdf",
+     "kind": "aquisicao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "2° AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MONTAGEM DE ESTRUTURA FUNCIONAL PARA EVENTOS – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/09/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-CIRCUITO-CIENTIFICO1.pdf",
+     "kind": "contratacao",
+     "date": "2024-09-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVISTICA – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/2o-AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-MARAGOGI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MONTAGEM DE ESTRUTURA FUNCIONAL PARA EVENTOS – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-MONTAGEM-DE-ESTRUTURA-FUNCIONAL-PARA-EVENTOS-EDUCACIO.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ATIVIDADES EDUCACIONAIS – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/05/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-ATIVIDADES-EDUCACIONAIS-MARAGOGI.pdf",
+     "kind": "contratacao",
+     "date": "2024-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE ESCRITÓRIO DE CONTABILIDADE – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-ESCRITORIO-CONTABILIDADE-MARAGOGI-ABCSA-OK.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE GESTÃO ARQUIVÍSTICA – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-MARAGOGI-ABCSA-OK.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE PRESTAÇÃO DE CONTAS – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-MARAGOGI-ABCSA-OK.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE INTERMEDIAÇÃO DE MÃO DE OBRA – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-INTERMEDIACAO-DE-MAO-DE-OBRA-MARAGOGI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/05/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-MARAGOGI-V.2.pdf",
+     "kind": "contratacao",
+     "date": "2024-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – MARAGOGI – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-MARAGOGI-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    }
+   ]
+  },
+  {
+   "name": "Porto Real do Colégio",
+   "uf": "AL",
+   "notices": [
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/09/AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-PORTO-REAL-DO-COLEGIO.pdf",
+     "kind": "aquisicao",
+     "date": "2023-09-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-PORTO-REAL-DO-COLEGIO.pdf",
+     "kind": "aquisicao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(NOVA PRORROGAÇÃO) AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/NOVA-PRORROGACAO-AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-PORTO-REAL-DO-COLEGIO.pdf",
+     "kind": "aquisicao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVÍSTICA E DIGITALIZAÇÃO – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/AVISO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-E-DIGITALIZACAO-PORTO-REAL.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PLANEJAMENTO, ORGANIZAÇÃO E EXECUÇÃO DE EVENTOS EDUCACIONAIS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-PORTO-REAL-1-1.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PLANEJAMENTO, ORGANIZAÇÃO E EXECUÇÃO DE EVENTOS EDUCACIONAIS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/05/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-PORTO-1.pdf",
+     "kind": "contratacao",
+     "date": "2025-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO DESENVOLVIMENTO E ATUALIZAÇÃO DE SOFTWARES – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/02/PORTO-REAL-AVISO-DE-CONTRATACAO-DE-EMPRESA-E.-NO-DESENVOLVIMENTO-E-ATUALIZACAO-DE-SOFTWARES.pdf",
+     "kind": "contratacao",
+     "date": "2025-02-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVISTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/2o-AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/04/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-PORTO-REAL-DO-CO.pdf",
+     "kind": "contratacao",
+     "date": "2024-04-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM TERCEIRIZAÇÃO DE SERVIÇOS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/EMPRESA-ESPECIALIZADA-EM-TERCEIRIZACAO-DE-SERVICOS-Porto-real-do-colegio.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/09/AVISO-DE-CONTRATACAO-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-09-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO GESTÃO ARQUIVÍSTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) DO AVISO DE CONTRATAÇÃO GESTÃO ARQUIVÍSTICA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-PORTO-REAL-DO-COLEGIO-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) DO AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PORROGACAO-DO-AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-PORTO-REAL-DO-COLEGIO-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO ESCRITÓRIO DE CONTABILIDADE – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-ESCRITORIO-DE-CONTABILIDADE-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO ESCRITÓRIO DE CONTABILIDADE – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-ESCRITORIO-DE-CONTABILIDADE-PORTO-REAL-DO-COLEGIO-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-PORTO-REAL-DO-COLEGIO-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/10/PRORROGACAO-DO-AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-PORTO-REAL-DO-COLEGIO-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-10-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM CAPACITAÇÃO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-ABCSA-1.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO SERVIÇOS GRÁFICOS – PORTO REAL DO COLEGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-SERVICOS-GRAFICOS-PORTO-REAL-DO-COLEGIO-ABCSA-2.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO COMUNICAÇÃO – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/11/AVISO-DE-CONTRATACAO-COMUNICACAO-Porto-Real-do-Colegio-ABCSA-2.pdf",
+     "kind": "contratacao",
+     "date": "2023-11-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-PORTO-REAL-DO-COLEGIO-A.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO GOOGLE – PORTO REAL DO COLÉGIO – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/03/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-GOOGLE-Porto-Real-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "name": "Traipu",
+   "uf": "AL",
+   "notices": [
+    {
+     "title": "AVISO DE AQUISIÇÃO DE EQUIPAMENTO DE INFORMÁTICA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-AQUISICAO-DE-EQUIPAMENTO-DE-INFORMATICA-TRAIPU.pdf",
+     "kind": "aquisicao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO DESENVOLVIMENTO E ATUALIZAÇÃO DE SOFTWARES – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/09/AVISO-DE-CONTRATACAO-DE-EMPRESA-ESPECIALIZADA-NO-DESENVOLVIMENTO-E-ATUALIZACAO-DE-SOFTWARES.pdf",
+     "kind": "contratacao",
+     "date": "2025-09-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVÍSTICA E DIGITALIZAÇÃO – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/AVISO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-E-DIGITALIZACAO-TRAIPU.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "2º AVISO DE CONTRATAÇÃO EMPRESA ESPECIALIZADA EM GESTÃO ARQUIVISTICA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/08/2o-AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-GESTAO-ARQUIVISTICA-TRAIPU-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-08-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO GESTÃO ARQUIVISTICA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/12/AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-TRAIPU-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-12-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/12/AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-TRAIPU-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-12-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO ESCRITÓRIO CONTABILIDADE – TRAIPU- ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2023/12/AVISO-DE-CONTRATACAO-ESCRITORIO-CONTABILIDADE-TRAIPU-ABCSA.ass_.pdf",
+     "kind": "contratacao",
+     "date": "2023-12-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO TERCEIRIZAÇÃO – TRAIPU- ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-TERCEIRIZACAO-TRAIPU-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO ESCRITÓRIO CONTABILIDADE – TRAIPU- ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/PRORROGACAO-AVISO-DE-CONTRATACAO-ESCRITORIO-CONTABILIDADE-TRAIPU-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO GESTÃO ARQUIVISTICA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/PRORROGACAO-AVISO-DE-CONTRATACAO-GESTAO-ARQUIVISTICA-Traipu-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "(PRORROGAÇÃO) AVISO DE CONTRATAÇÃO PRESTAÇÃO DE CONTAS – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/PRORROGACAO-AVISO-DE-CONTRATACAO-PRESTACAO-DE-CONTAS-Lagoa-da-Canoa-ABCSA-1.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO TERCEIRIZAÇÃO DE SERVIÇOS – TRAIPU- ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/01/AVISO-DE-CONTRATACAO-TERCEIRIZACAO-DE-SERVICOS-TRAIPU-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-01-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO- TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/05/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-V.2.pdf",
+     "kind": "contratacao",
+     "date": "2024-05-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO COMUNICAÇÃO – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-COMUNICACAO-Traipu-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PROJETOS, OBRAS E ENGENHARIA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/02/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-PROJETOSOBRAS-E-ENGENHARIA-TRAIPU-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-02-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO PESQUISA DIAGNÓSTICA – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/03/AVISO-DE-CONTRATACAO-PESQUISA-DIAGNOSTICA-Traipu-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-03-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CAPACITAÇÃO GOOGLE – TRAIPU – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2024/03/AVISO-DE-CONTRATACAO-EMPRESA-ESPECIALIZADA-EM-CAPACITACAO-GOOGLE-Traipu-ABCSA.pdf",
+     "kind": "contratacao",
+     "date": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "name": "Terra Nova",
+   "uf": "BA",
+   "notices": [
+    {
+     "title": "EDITAL DE REGISTRO DE PREÇO DE PRESTAÇÃO DE SERVIÇO DE LABORATÓRIO – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/EXTRATO-09_25-LABORATORIO.pdf",
+     "kind": "edital",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "ROCESSO SELETIVO SIMPLIFICADO PARA FORMAÇÃO DE CADASTRO RESERVA DE COLABORADORES – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/07/EXTRATO-01_25_CADASTRO-RESERVA-PESSOAL.pdf",
+     "kind": "contratacao",
+     "date": "2025-07-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM COLETA DE RESÍDUOS DE SERVIÇO DE SAÚDE – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-06_25-LIXO-HOSPITALAR.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇO DE TELEMEDICINA RAIO X – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-07_25-TELEMEDICINA-RAIOX.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇO DE LAVANDERIA HOSPITALAR – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-08_25-LAVANDERIA.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM DE MAT.MED E PENSO – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-02_25.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PREÇO DE MEDICAMENTOS – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-03_25_MEDICAMENTOS.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    },
+    {
+     "title": "AVISO DE CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PREÇO DE GASES MEDICINAIS – TERRA NOVA – ABCSA",
+     "url": "https://abcsa.org.br/wp-content/uploads/2025/06/EXTRATO-05_25-GASES-MEDICINAIS.pdf",
+     "kind": "contratacao",
+     "date": "2025-06-01"
+    }
+   ]
+  }
+ ]
+}
